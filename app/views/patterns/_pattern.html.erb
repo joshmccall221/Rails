@@ -1,0 +1,54 @@
+<div class="bg-white rounded-xl shadow-sm border border-stone-200 p-6">
+  <h2 class="text-2xl font-bold text-stone-800 mb-4"><%= pattern.title %></h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+    <div>
+      <h3 class="font-semibold text-stone-700 mb-2">Materials</h3>
+      <ul class="list-disc list-inside text-sm text-stone-600 space-y-0.5">
+        <% pattern.materials.each do |m| %>
+          <li><%= m %></li>
+        <% end %>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-semibold text-stone-700 mb-2">Abbreviations</h3>
+      <ul class="list-disc list-inside text-sm text-stone-600 space-y-0.5">
+        <% pattern.abbreviations.each do |a| %>
+          <li><%= a %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="space-y-6 mb-6">
+    <% pattern.sections.each do |section| %>
+      <div class="border border-stone-100 rounded-lg p-4 bg-stone-50">
+        <h3 class="font-semibold text-stone-800">
+          <%= section.label %>: <span class="text-emerald-700"><%= section.option_name %></span>
+        </h3>
+        <ol class="mt-2 text-sm text-stone-700 space-y-1 list-decimal list-inside">
+          <% section.rounds.each do |r| %>
+            <li><%= r %></li>
+          <% end %>
+        </ol>
+        <% if section.note %>
+          <p class="mt-2 text-xs italic text-stone-500"><%= section.note %></p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mb-6">
+    <h3 class="font-semibold text-stone-700 mb-2">Assembly</h3>
+    <ol class="list-decimal list-inside text-sm text-stone-600 space-y-1">
+      <% pattern.assembly.each do |step| %>
+        <li><%= step %></li>
+      <% end %>
+    </ol>
+  </div>
+
+  <div>
+    <h3 class="font-semibold text-stone-700 mb-2">Full pattern (copy &amp; paste)</h3>
+    <textarea readonly rows="14" class="w-full rounded-md border border-stone-300 px-3 py-2 text-xs font-mono text-stone-700"><%= pattern.to_text %></textarea>
+  </div>
+</div>
